@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory System Tutorial - Clean Architecture</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Backend Inventory System</h1>
+            <p class="subtitle">Implementation of Clean Architecture with Python & FastAPI</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Section: Architecture -->
+        <section class="section">
+            <div class="card">
+                <h2>Architecture Overview</h2>
+                <p>Sistem ini menggunakan <strong>Clean Architecture</strong> untuk memastikan pemisahan logika bisnis dari infrastruktur (database/API).</p>
+                <div class="mermaid">
+                    graph TD
+                        API[API Layer - FastAPI] --> Services[Service Layer - Business Logic]
+                        Services --> Repos[Repository Layer - Data Access]
+                        Repos --> Models[Models Layer - SQLAlchemy]
+                        Services --> Schemas[Schemas - Pydantic DTOs]
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Folder Structure -->
+        <section class="section">
+            <h2>Project Structure</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>📂 app/core</h3>
+                    <p>Konfigurasi database, pengaturan environment, dan manajemen session SQLAlchemy.</p>
+                </div>
+                <div class="card">
+                    <h3>📂 app/models</h3>
+                    <p>Definisi tabel database menggunakan SQLAlchemy ORM sesuai skema SQL.</p>
+                </div>
+                <div class="card">
+                    <h3>📂 app/repositories</h3>
+                    <p>Logika akses data mentah (CRUD). Abstraksi agar service tidak menyentuh DB secara langsung.</p>
+                </div>
+                <div class="card">
+                    <h3>📂 app/services</h3>
+                    <p>Logika bisnis utama (Contoh: Mengurangi stok saat ada penjualan).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Installation -->
+        <section class="section">
+            <div class="card">
+                <h2>Quick Start</h2>
+                <p>Ikuti langkah-langkah berikut untuk menjalankan sistem secara lokal:</p>
+                <br>
+                <div class="step">
+                    <span class="step-number">1</span> <strong>Install Dependencies</strong>
+                    <pre><code>pip install -r requirements.txt</code></pre>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span> <strong>Jalankan Server</strong>
+                    <pre><code>uvicorn app.main:app --reload</code></pre>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span> <strong>Akses API Docs</strong>
+                    <p>Buka browser dan navigasi ke:</p>
+                    <a href="http://127.0.0.1:8000/docs" class="btn" target="_blank">Open Swagger UI</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Usage Examples -->
+        <section class="section">
+            <h2>Contoh Penggunaan API</h2>
+            <div class="card">
+                <h3>1. Membuat Barang Baru</h3>
+                <p>Gunakan endpoint <code>POST /barang/</code> dengan body berikut:</p>
+                <pre><code>{
+  "nama_barang": "Monitor Gaming 4K",
+  "id_jenis": 1,
+  "id_merek": 1,
+  "id_satuan": 1,
+  "harga_jual": 5000000
+}</code></pre>
+                
+                <h3>2. Transaksi Penjualan (Auto-Update Stok)</h3>
+                <p>Gunakan endpoint <code>POST /penjualan/</code>. Sistem akan otomatis memvalidasi stok dan menguranginya.</p>
+                <pre><code>{
+  "items": [
+    {
+      "id_barang": 1,
+      "jumlah": 2,
+      "harga_jual_saat_ini": 5500000
+    }
+  ]
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Section: Testing -->
+        <section class="section">
+            <div class="card">
+                <h2>Automated Testing</h2>
+                <p>Untuk memastikan kualitas kode, jalankan test suite menggunakan pytest:</p>
+                <pre><code>pytest</code></pre>
+                <p>Ini akan menjalankan integration test yang mencakup flow pembuatan barang hingga transaksi penjualan.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Built with ❤️ using Antigravity AI</p>
+    </footer>
+</body>
+</html>
